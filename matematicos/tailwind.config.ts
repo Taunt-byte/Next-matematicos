@@ -1,17 +1,29 @@
 import type { Config } from "tailwindcss";
 
+const cor = (nome: string) => `rgb(var(--${nome}) / <alpha-value>)`;
+
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  darkMode: "class",
+  content: ["./app/**/*.{ts,tsx}", "./content/**/*.ts", "./lib/**/*.ts"],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      colors: {
+        papel: cor("papel"),
+        folha: cor("folha"),
+        linha: cor("linha"),
+        tinta: cor("tinta"),
+        suave: cor("suave"),
+        caneta: cor("caneta"),
+        erro: cor("erro"),
+        acerto: cor("acerto"),
+        marca: cor("marca"),
+      },
+      fontFamily: {
+        livro: ["Cambria", '"Iowan Old Style"', '"Palatino Linotype"', "Georgia", "serif"],
+        sans: ['"Segoe UI"', "system-ui", "-apple-system", "Roboto", '"Helvetica Neue"', "Arial", "sans-serif"],
+      },
+      maxWidth: {
+        texto: "68ch",
       },
     },
   },

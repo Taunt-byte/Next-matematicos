@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Matemáticos
 
-## Getting Started
+Site para aprender matemática, física e outras exatas: explicações curtas, exemplos resolvidos passo a passo e exercícios que corrigem na hora.
 
-First, run the development server:
+Feito com Next.js 14 (App Router), TypeScript, Tailwind CSS e KaTeX.
+
+## Rodando localmente
 
 ```bash
+cd matematicos
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Como o site está organizado
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```
+matematicos/
+  content/
+    index.ts            áreas e ordem dos tópicos
+    tipos.ts            formato de um tópico (leia este primeiro)
+    topicos/
+      potenciacao.ts
+      limites.ts
+      mru-mruv.ts
+  app/
+    page.tsx            página inicial
+    [area]/page.tsx     lista de tópicos de uma área
+    [area]/[topico]/    página do tópico
+    components/         exercício interativo, blocos de conteúdo, gráficos
+  lib/
+    tex.ts              converte $...$ em fórmula (KaTeX)
+    progresso.ts        salva os exercícios resolvidos no navegador
+```
 
-## Learn More
+O conteúdo fica separado do código. Para escrever uma matéria nova você só mexe em `content/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Adicionando um tópico
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Crie `content/topicos/meu-topico.ts` copiando um dos existentes.
+2. Importe e coloque na lista `topicos` em `content/index.ts`. A ordem da lista é a ordem da trilha.
+3. Pronto: a página aparece em `/<area>/<slug>`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Cada tópico tem:
 
-## Deploy on Vercel
+- **objetivos**: o que a pessoa vai conseguir fazer no final;
+- **secoes**: a explicação, montada com blocos (`texto`, `formula`, `exemplo`, `atencao`, `tabela`, `figura`...);
+- **revisao**: as fórmulas essenciais, para revisar antes da prova;
+- **exercicios**: com nível (`basico`, `intermediario`, `desafio`), resposta, dica e resolução passo a passo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Escrevendo matemática
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Em qualquer texto:
+
+| Você escreve | Aparece |
+| --- | --- |
+| `$x^2$` | fórmula no meio do texto |
+| `$$\frac{a}{b}$$` | fórmula em destaque |
+| `**importante**` | negrito |
+
+Escreva os textos com `` r`...` `` (é o `String.raw` do JavaScript) para não precisar dobrar as barras do LaTeX:
+
+```ts
+const r = String.raw;
+{ tipo: "texto", texto: r`A derivada de $x^n$ é $n x^{n-1}$.` }
+```
+
+Só evite começar uma fórmula com `{` logo depois do `$`, porque `${` tem significado especial em template strings.
+
+### Respostas dos exercícios
+
+```ts
+// número: aceita 1,5 · 1.5 · 3/2
+resposta: { tipo: "numero", valor: 1.5 }
+resposta: { tipo: "numero", valor: 1 / 6, tolerancia: 0.001 }   // aceita 0,167
+resposta: { tipo: "numero", valor: 30, unidade: "m/s" }
+
+// múltipla escolha (correta começa em 0)
+resposta: { tipo: "opcoes", opcoes: ["0", "1", "não existe"], correta: 2 }
+```
+
+## Ideias para depois
+
+- Mais tópicos: frações, equações do 1º e 2º grau, funções, derivadas, integrais, leis de Newton.
+- Busca de tópicos.
+- Contas de usuário para guardar o progresso entre dispositivos.
