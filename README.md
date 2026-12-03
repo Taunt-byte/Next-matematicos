@@ -4,6 +4,20 @@ Site para aprender matemática, física e outras exatas: explicações curtas, e
 
 Feito com Next.js 14 (App Router), TypeScript, Tailwind CSS e KaTeX.
 
+## Telas
+
+![Página inicial](docs/prints/pagina-inicial.png)
+
+| Página de um tópico | Explicação com tabela e fórmulas |
+| --- | --- |
+| ![Página do tópico Potenciação](docs/prints/topico.png) | ![Explicação de expoente zero e negativo](docs/prints/explicacao.png) |
+
+| Tema escuro (quadro-negro) | Exercícios com correção na hora |
+| --- | --- |
+| ![Página de Limites no tema escuro](docs/prints/tema-escuro.png) | ![Exercícios de MRU e MRUV](docs/prints/exercicios.png) |
+
+<img src="docs/prints/celular.png" alt="Página inicial no celular" width="260">
+
 ## Rodando localmente
 
 ```bash
